@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.full_name }} | Student Management{% endblock %}
+{% block page_title %}{{ student.full_name }}{% endblock %}
+
+{% block content %}
+<section class="profile-layout">
+    <article class="panel profile-card">
+        <span class="avatar large">{{ student.first_name|first }}{{ student.last_name|first }}</span>
+        <h2>{{ student.full_name }}</h2>
+        <p>{{ student.admission_number }}</p>
+        <em class="status {{ student.status }}">{{ student.get_status_display }}</em>
+        <div class="button-row">
+            <a class="button primary" href="{% url 'students:update' student.pk %}">Edit</a>
+            <a class="button danger" href="{% url 'students:delete' student.pk %}">Delete</a>
+        </div>
+    </article>
+
+    <article class="panel detail-grid">
+        <div><span>Email</span><strong>{{ student.email }}</strong></div>
+        <div><span>Phone</span><strong>{{ student.phone|default:"Not provided" }}</strong></div>
+        <div><span>Course</span><strong>{{ student.course }}</strong></div>
+        <div><span>Year level</span><strong>{{ student.year_level }}</strong></div>
+        <div><span>Date of birth</span><strong>{{ student.date_of_birth }}</strong></div>
+        <div><span>Gender</span><strong>{{ student.get_gender_display }}</strong></div>
+        <div><span>Guardian</span><strong>{{ student.guardian_name }}</strong></div>
+        <div><span>Guardian phone</span><strong>{{ student.guardian_phone }}</strong></div>
+        <div><span>Enrolled on</span><strong>{{ student.enrolled_on }}</strong></div>
+        <div class="wide"><span>Address</span><strong>{{ student.address|default:"Not provided" }}</strong></div>
+    </article>
+</section>
+{% endblock %}

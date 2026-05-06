@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Student Management{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="metric-grid">
+    <article class="metric-card">
+        <span>Total Students</span>
+        <strong>{{ total_students }}</strong>
+    </article>
+    <article class="metric-card">
+        <span>Active Students</span>
+        <strong>{{ active_students }}</strong>
+    </article>
+    <article class="metric-card">
+        <span>Courses</span>
+        <strong>{{ courses_count }}</strong>
+    </article>
+</section>
+
+<section class="content-grid">
+    <article class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Recently added</p>
+                <h2>Latest student records</h2>
+            </div>
+            <a href="{% url 'students:list' %}">View all</a>
+        </div>
+        <div class="list-stack">
+            {% for student in recent_students %}
+                <a class="student-row" href="{{ student.get_absolute_url }}">
+                    <span class="avatar">{{ student.first_name|first }}{{ student.last_name|first }}</span>
+                    <span>
+                        <strong>{{ student.full_name }}</strong>
+                        <small>{{ student.admission_number }} · {{ student.course }}</small>
+                    </span>
+                    <em class="status {{ student.status }}">{{ student.get_status_display }}</em>
+                </a>
+            {% empty %}
+                <p class="empty">No students yet. Add the first student record to populate the dashboard.</p>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Status</p>
+                <h2>Enrollment health</h2>
+            </div>
+        </div>
+        <div class="status-list">
+            {% for item in status_counts %}
+                <div>
+                    <span>{{ item.status|title }}</span>
+                    <strong>{{ item.total }}</strong>
+                </div>
+            {% empty %}
+                <p class="empty">Status totals appear once records are added.</p>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+{% endblock %}

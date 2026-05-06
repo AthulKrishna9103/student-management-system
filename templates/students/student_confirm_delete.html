@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Student | Student Management{% endblock %}
+{% block page_title %}Delete Student{% endblock %}
+
+{% block content %}
+<section class="panel confirm">
+    <h2>Delete {{ student.full_name }}?</h2>
+    <p>This removes the student record permanently.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="button-row">
+            <button class="button danger" type="submit">Delete Record</button>
+            <a class="button ghost" href="{{ student.get_absolute_url }}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
